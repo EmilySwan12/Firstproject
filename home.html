@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+
+</head>
+<body>
+  <div id="header"></div>
+  <!-- carousel start -->
+  <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner ">
+    <div class="carousel-item active">
+      <img src="https://images.pexels.com/photos/163452/basketball-dunk-blue-game-163452.jpeg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.pexels.com/photos/1618269/pexels-photo-1618269.jpeg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+</div>
+
+<!-- carousel end -->
+ <!-- cards start -->
+  <div class="row" id="mycards">
+ 
+  </div>
+
+ <!-- cards end  -->
+  <div id="footer"></div>
+  <script src="js/Data.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+  $(function(){
+    $('#header').load('Header.html');
+  });
+   $(function(){
+    $('#footer').load('Footer.html');
+  });
+
+ for(var i = 0 ; i < products.length ; i++){
+  var modalId = 'productmodal' + i;
+  document.getElementById("mycards").innerHTML +=
+ `
+  <div class="col-md-3 mt-3 d-flex">
+    <div class="card" style="width: 18rem;">
+  <img src="${products[i].Image}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">${products[i].Brand}</h5>
+    <p class="card-text">${products[i].Discription}</p>
+    <p class="card-text">${products[i].Category}</p>
+    <p class="card-text">${products[i].price}</p>
+   <a href="Product.html?id=${i}" class="btn btn-primary">Read More</a>
+
+  </div>
+</div>
+    </div>
+    <!-- Button trigger modal -->
+
+
+<!-- Modal -->
+<div class="modal fade" id="${modalId}" tabindex="-1" aria-labelledby="${modalId}Label" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">${products[i].Brand}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+         <img src="${products[i].Image}" class="card-img-top" alt="...">
+        <p class="card-text">${products[i].Discription}</p>
+    <p class="card-text">${products[i].Category}</p>
+    <p class="card-text">${products[i].price}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+   
+
+
+ `
+ 
+ }
+
+</script>
+</body>
+</html>

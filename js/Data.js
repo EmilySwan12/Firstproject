@@ -1,0 +1,11 @@
+var products = [
+    {"Id":"01", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/1.jpg"},
+     {"Id":"02", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/2.jpg"},
+      {"Id":"03", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/3.jpg"},
+       {"Id":"04", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/4.jpg"},
+        {"Id":"05", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/5.jpg"},
+         {"Id":"06", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/6.jpg"},
+           {"Id":"07", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/1.jpg"},
+            {"Id":"07", "Brand" : "Bonanza", "Category" : "Women", "Discription" : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi architecto eos magnam officia itaque consectetur eaque qui", "price" : "Rs . 400", "Image" : "images/1.jpg"},
+  
+]

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+      <div id="header"></div>
+  <div class="row" id="product-details"></div>
+  <div id="footer"></div>
+  <script src="js/bootstrap.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/Data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  $(function(){
+    $('#header').load('Header.html');
+  });
+   $(function(){
+    $('#footer').load('Footer.html');
+  });
+
+  
+  let id = new URLSearchParams(window.location.search).get("id");
+  let p = products[id]; 
+
+  document.getElementById("product-details").innerHTML = `
+    <div class="card mb-5 mt-5 ms-5" style="max-width: 1200px;">
+  <div class="row g-0">
+    <div class="col-md-6">
+      <img src="${p.Image}" class="card-img-top" alt="...">
+          </div>
+          <div class="col-md-6">
+      <div class="card-body">
+        <h5 class="card-title">${p.Brand}</h5>
+        <p class="card-text">${p.Discription}</p>
+        <p class="card-text">${p.Category}</p>
+        <p class="card-text">${p.price}</p>
+        <button type="button" id="downloadPdfBtn" class="btn btn-primary">Download</button>
+        </div>
+      </div>
+    </div>
+  `;
+document.getElementById("downloadPdfBtn").addEventListener("click", function(){
+    const { jsPDF } = window.jspdf; // jsPDF object nikal lo
+    const doc = new jsPDF();
+
+    // Simple product info PDF me likhna
+    doc.setFontSize(16);
+    doc.text("Product Information", 10, 10);
+    doc.setFontSize(12);
+    doc.text("Brand: " + p.Brand, 10, 30);
+    doc.text("Description: " + p.Discription, 10, 40);
+    doc.text("Category: " + p.Category, 10, 50);
+    doc.text("Price: " + p.price, 10, 60);
+
+    // PDF save karna
+    doc.save(p.Brand + "_info.pdf");
+  });
+</script>
+</body>
+</html>

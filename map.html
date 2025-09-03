@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Contact Form (Like Colorlib V6)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body, html { margin:0; padding:0; height:100%; width:100%; font-family:sans-serif; }
+    #map { height:100%; width:100%; }
+
+    /* Pulsing mail icon */
+    .message-btn {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%, -50%) scale(1);
+      background:#ff4b5c; color:white;
+      font-size:24px; border-radius:50%;
+      padding:20px; cursor:pointer;
+      box-shadow:0 0 0 rgba(255,75,92, 0.7);
+      animation:pulse 2s infinite;
+      z-index:1000;
+    }
+    @keyframes pulse {
+      0% { transform:translate(-50%, -50%) scale(1); box-shadow:0 0 0 0 rgba(255,75,92,0.7); }
+      50% { transform:translate(-50%, -50%) scale(1.2); box-shadow:0 0 0 20px rgba(255,75,92,0); }
+      100% { transform:translate(-50%, -50%) scale(1); box-shadow:0 0 0 0 rgba(255,75,92,0); }
+    }
+
+    /* Popup form styles */
+    .form-popup {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%, -60%) scale(0.8);
+      background:white; border-radius:15px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.3);
+      width:320px; padding:20px;
+      opacity:0; visibility:hidden;
+      transition:all 0.4s ease;
+      z-index:1001;
+    }
+    .form-popup.show {
+      opacity:1; visibility:visible;
+      transform:translate(-50%, -50%) scale(1);
+    }
+
+    /* Overlay fade effect */
+    .overlay {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.5);
+      opacity:0; visibility:hidden;
+      transition:opacity 0.4s ease;
+      z-index:1000;
+    }
+    .overlay.show {
+      opacity:1; visibility:visible;
+    }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+<div class="message-btn" id="openForm">✉</div>
+<div class="overlay" id="overlay"></div>
+
+<div class="form-popup" id="contactForm">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Contact Us</h5>
+    <button class="btn-close" id="closeForm"></button>
+  </div>
+  <form>
+    <div class="mb-3"><input type="text" class="form-control" placeholder="Your Name"></div>
+    <div class="mb-3"><input type="email" class="form-control" placeholder="Your Email"></div>
+    <div class="mb-3"><textarea class="form-control" placeholder="Your Message"></textarea></div>
+    <button type="submit" class="btn btn-primary w-100">Send</button>
+  </form>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+  // Initialize map
+  const map = L.map('map').setView([24.8607,67.0011],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{ attribution:'© OpenStreetMap contributors'}).addTo(map);
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos=> {
+      map.setView([pos.coords.latitude, pos.coords.longitude], 13);
+      L.marker([pos.coords.latitude, pos.coords.longitude]).addTo(map).bindPopup("You are here!").openPopup();
+    });
+  }
+
+  // Show/hide form logic
+  const openBtn = document.getElementById("openForm");
+  const closeBtn = document.getElementById("closeForm");
+  const popup = document.getElementById("contactForm");
+  const overlay = document.getElementById("overlay");
+
+  openBtn.addEventListener("click", ()=>{
+    popup.classList.add("show");
+    overlay.classList.add("show");
+  });
+  closeBtn.addEventListener("click", ()=>{ popup.classList.remove("show"); overlay.classList.remove("show"); });
+  overlay.addEventListener("click", ()=>{ popup.classList.remove("show"); overlay.classList.remove("show"); });
+</script>
+
+</body>
+</html>
